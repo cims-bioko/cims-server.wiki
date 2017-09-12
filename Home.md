@@ -18,5 +18,5 @@ docker run \
    -e "SPRING_DATASOURCE_URL=jdbc:postgresql://<database-host>/<database>?currentSchema=<schema>" \
    -e "SPRING_DATASOURCE_USERNAME=<database-user>" \
    -e "SPRING_DATASOURCE_PASSWORD=<database-pass>" \
-   cims-server:3.0-SNAPSHOT
+   cimsbioko/cims-server:3.0-SNAPSHOT
 ```
