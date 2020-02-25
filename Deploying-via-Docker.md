@@ -14,7 +14,46 @@ create role cims login;
 alter schema cims owner to cims;
 alter role cims set search_path='$user',public;
 alter role cims password 'whatever-you-want';
-\q
+```
+
+### Enable PostgreSQL connections from Docker containers
+
+By default, postgresql listens only on the loopback interface. This means that only connections originating from the same machine as the server, connecting to a local address, will be allowed to connect. Unfortunately, this means that connections originating from our docker container will not work, since docker hosts use the docker0 network interface by default. The solution to this is to reconfigure your postgresql database to listen on the docker0 interface and to allow username/password logins over that interface.
+
+#### Determine Docker's network interface address
+
+To configure connections from postgresql, we first need to determine the internet protocol address of the docker0 network interface. This will be used in the next configuration steps.
+
+```sh
+# Get docker0's IP address
+$ ip -4 addr show docker0 | sed -nE 's/.*inet ([0-9.]+).*/\1/p'
+172.17.0.1 (your value may be different)
+```
+
+#### Configure PostgreSQL to listen on Docker's network interface
+
+Next, we edit postgresql's postgresql.conf file to set the listen_addresses value. Here, we configure our server to listen on the loopback interface (localhost), and the docker0 interface (172.17.0.1, your address may be different).
+
+```
+listen_addresses = 'localhost,172.17.0.1'               # what IP address(es) to listen on;
+```
+
+#### Configure PostgreSQL to allow username/password logins on Docker's network interface
+
+Finally, we need to edit postgresql's pg_hba.conf file to enable username/password logins over the docker interface. The following shows the relevant portion of the file. It includes both configuring username/password login on localhost and docker0. Again, the docker0 address may differ on your system.
+
+```
+# IPv4 local connections:
+host    all             all             127.0.0.1/32            md5
+host    all             all             172.17.0.2/32           md5
+```
+
+#### Restart the server
+
+Finally, you just need to restart the postgresql server for the configuration to take effect. The following is how you do this on linux/unix:
+
+```
+sudo service postgresql restart
 ```
 
 ## Running the Server
