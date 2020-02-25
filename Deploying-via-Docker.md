@@ -56,7 +56,7 @@ Finally, you just need to restart the postgresql server for the configuration to
 sudo service postgresql restart
 ```
 
-## Running the Server
+## Running the server via Docker
 
 Once you have setup the necessary database and user, you can start the application using `docker run`. Below is a sample bash script for running version cims-server, which is automatically downloaded from DockerHub:
 
