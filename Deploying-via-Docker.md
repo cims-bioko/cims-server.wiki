@@ -11,7 +11,7 @@ create extension postgis;
 create schema cims;
 create role cims login;
 alter schema cims owner to cims;
-alter role cims set search_path=cims,public;
+alter role cims set search_path='$user',public;
 alter role cims password 'whatever-you-want';
 ```
 
