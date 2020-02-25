@@ -8,11 +8,13 @@ To get started, you need to have access to a PostgreSQL database management serv
 create database cims;
 \c cims;
 create extension postgis;
+create extension "uuid-ossp";
 create schema cims;
 create role cims login;
 alter schema cims owner to cims;
 alter role cims set search_path='$user',public;
 alter role cims password 'whatever-you-want';
+\q
 ```
 
 ## Running the Server
