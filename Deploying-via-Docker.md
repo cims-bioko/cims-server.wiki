@@ -19,15 +19,15 @@ alter role cims password 'whatever-you-want';
 
 ## Running the Server
 
-Once you have setup the necessary database and user, you can start the application using `docker run`. Below is a sample bash script for running version 4.2 of cims-server, which is automatically downloaded from DockerHub:
+Once you have setup the necessary database and user, you can start the application using `docker run`. Below is a sample bash script for running version cims-server, which is automatically downloaded from DockerHub:
 
 ```sh
 ##
 # Basic setup
 ##
-VERSION=4.2
-DB=db.host.name/openhds
-DB_USER=dbuser
+VERSION=6.2
+DB=db.host.name/cims
+DB_USER=cims
 
 ##
 # Prompt the user for the database password so we don't have to bake it in
@@ -41,10 +41,8 @@ echo
 ##
 docker run \
    -it \
-   -v "$HOME/.cims/data:/app-storage/data" \
-   -v "$HOME/.cims/forms:/app-storage/forms" \
-   -v "$HOME/.cims/logs:/app-storage/logs" \
-   -v "$HOME/.cims/submissions:/app-storage/submissions" \
+   -v "cims-server:/app-storage" \
+   -v "$HOME/.cims:/shared-storage" \
    -p 8080:8080 \
    --net="bridge" \
    -e "SPRING_DATASOURCE_URL=jdbc:postgresql://$DB" \
