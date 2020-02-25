@@ -5,7 +5,7 @@ The following describes how to deploy cims-server using Docker. It does not cove
 To get started, you need to have access to a PostgreSQL database management server with the PostGIS extension available. Once you have access, you just need to create a database, login role, and schema for the application. The following is how you would do this with psql:
 
 ```
-create dastabase cims;
+create database cims;
 \c cims;
 create extension postgis;
 create schema cims;
