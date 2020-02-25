@@ -35,7 +35,7 @@ $ ip -4 addr show docker0 | sed -nE 's/.*inet ([0-9.]+).*/\1/p'
 Next, we edit postgresql's postgresql.conf file to set the listen_addresses value. Here, we configure our server to listen on the loopback interface (localhost), and the docker0 interface (172.17.0.1, your address may be different).
 
 ```
-listen_addresses = 'localhost,172.17.0.1'               # what IP address(es) to listen on;
+listen_addresses = 'localhost,172.17.0.1'  # what IP address(es) to listen on;
 ```
 
 #### Configure PostgreSQL to allow username/password logins on Docker's network interface
