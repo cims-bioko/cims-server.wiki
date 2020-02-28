@@ -1,1 +1,76 @@
 The following article describes the makeup of a CIMS campaign file.
+
+## Basic Structure
+
+Before we dive into the more technical aspects of campaign files, it may help to understand the basic structure. A campaign file is simply a normal zip archive containing three directories: mobile, server, and shared. The mobile directory contains code and resources meant to be used from the mobile app. The server directory similarly contains code and resources meant to be used from the server app. The shared directory contains code and resources meant to be used from both the server and mobile app.
+
+### The Mobile Directory
+
+Within the mobile directory only one file is required: init.js. The file must contain a javascript module definition conforming to the CommonJS format. The init module, as any CommonJS module, can further reference additional CommonJS modules by using the require function. This allows for campaign authors to organize the campaign code in whatever way makes sense for the campaign's functionality. 
+
+When a campaign is loaded by the mobile application, it loads mobile/init.js and extracts three definitions from the exported module: hierarchy, navmods, and adminSecret.
+
+### Hierarchy
+
+The exported hierarchy from the init module must be a Hierarchy object. One can be created using the 'new' operator. Below is a simple example:
+
+```javascript
+/*
+ * Here we use a simple array to model the levels. The author is free to use 
+ * whatever data structures they wish. Note that the last two levels of a 
+ * hierarchy must be household and individual. This restriction may not be 
+ * necessary in the future.
+ */
+const levels = [ 'map', 'sector', 'household', 'individual' ];
+
+/**
+ * Here we create the hierarchy object.
+ */
+const hierarchy = new Hierarchy({
+
+  /**
+   * This function returns a mapping of level name to label name. 
+   * The app uses this to lookup translated labels for the levels.
+   */
+  getLevelLabels() { 
+    return { 
+      map: 'map.label', 
+      sector: 'sector.label',
+      household: 'household.label',
+      individual: 'individual.label' 
+    };
+  },
+
+  /**
+   * This function returns level names that are not built-in. This essentially 
+   * means all levels up to household and individual. Ordered top to bottom.
+   */
+  getAdminLevels() { 
+    return [ 'map', 'sector' ];
+  },
+  /**
+   * This function returns all level names, ordered top to bottom.
+   */
+  getLevels() { 
+    return levels;
+  },
+
+  /**
+   * This function returns the level above the specified child in the hierarchy.
+   * It returns undefined if there is no parent.
+   */
+  getParentLevel(child) {
+    const childIndex = levels.indexOf(child);
+    if (childIndex > 0) {
+      return levels[childIndex-1];
+    }
+  }
+});
+
+/*
+ * Here we export the hierarchy object so other modules, or the app, can import it.
+ * When exporting it from the init module, it must be exported as 'hierarchy' for
+ * the application to load it.
+ */
+exports.hierarchy = hierarchy;
+```
