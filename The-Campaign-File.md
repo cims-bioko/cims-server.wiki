@@ -170,4 +170,10 @@ const navmod = new NavigatorModule({
    */
   getDetailFragment(level) { return detailFragments[level]; }
 });
+
+/*
+ * Here we export the navigation modules as an array. When exporting it from
+ * the init module, the array must be exported as 'navmods' for the application to load it.
+ */
+exports.navmods = [ navmod ];
 ```
