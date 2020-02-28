@@ -1,0 +1,1 @@
+The following article describes the makeup of a CIMS campaign file.
