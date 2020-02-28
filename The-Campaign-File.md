@@ -48,6 +48,7 @@ const hierarchy = new Hierarchy({
   getAdminLevels() { 
     return [ 'map', 'sector' ];
   },
+
   /**
    * This function returns all level names, ordered top to bottom.
    */
