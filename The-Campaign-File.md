@@ -182,7 +182,7 @@ exports.navmods = [ navmod ];
 
 To protect certain functions in the application, a campaign author can specify an administrative secret.
 
-```
+```javascript
 /*
  * This is how you export an administrative secret from the init module.
  */
