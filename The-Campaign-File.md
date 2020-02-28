@@ -16,10 +16,10 @@ The exported hierarchy from the init module must be a Hierarchy object. One can 
 
 ```javascript
 /*
- * Here we use a simple array to model the levels. The author is free to use 
- * whatever data structures they wish. Note that the last two levels of a 
- * hierarchy must be household and individual. This restriction may not be 
- * necessary in the future.
+ * Here we use a simple array to model the levels to keep the example simple. 
+ * The author is free to use whatever data structures they wish. Note that 
+ * the last two levels of a hierarchy must be household and individual. This
+ * restriction may not be necessary in the future.
  */
 const levels = [ 'map', 'sector', 'household', 'individual' ];
 
