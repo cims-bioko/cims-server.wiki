@@ -1,2 +1,2 @@
-[[Deploying via Docker]]
-[[The Campaign File]]
+* [[Deploying via Docker]]
+* [[The Campaign File]]
