@@ -177,3 +177,14 @@ const navmod = new NavigatorModule({
  */
 exports.navmods = [ navmod ];
 ```
+
+### Admin Secret
+
+To protect certain functions in the application, a campaign author can specify an administrative secret.
+
+```
+/*
+ * This is how you export an administrative secret from the init module.
+ */
+exports.adminSecret = "1234"; 
+```
