@@ -118,6 +118,10 @@ const sampleItemFormatters = {
             getBanner() { return $msg.personal_details; },
             getDetails() { 
               const d = {};
+              /* 
+                The $msg map are translations in the shared/strings*.properties files.
+                The object keys are the labels and the assigned values are the corresponding values.
+               */
               d[$msg.name] = Individual.getFullName(i);
               d[$msg.other_names] = i.otherNames;
               d[$msg.gender] = gender[i.gender];
