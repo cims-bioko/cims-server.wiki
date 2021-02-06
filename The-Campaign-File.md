@@ -133,10 +133,6 @@ const launchers = {
   household: [ sampleLauncher ]
 };
 
-const detailFragments = { 
-  individual: new IndividualDetailFragment() 
-};
-
 /*
  * This is where everything comes together. We now have everything to create the module object.
  */
@@ -178,11 +174,6 @@ const navmod = new NavigatorModule({
    */
   getLaunchers(level) { return launchers[level] || []; },
 
-  /**
-   * This function returns the DetailFragment designated for the given level.
-   * Only IndividualDetailFragment is available currently.
-   */
-  getDetailFragment(level) { return detailFragments[level]; }
 });
 
 /*
