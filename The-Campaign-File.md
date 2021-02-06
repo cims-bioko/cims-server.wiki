@@ -95,13 +95,27 @@ const sampleConsumer = new FormConsumer({
  }
 });
 
+const sampleFormatter = new FormFormatter ({
+  format(doc) {
+    return new FormDisplay({
+      getFieldWorker() { return doc.fieldworker; },
+      getEntity() { return d.entity; },
+      getDateTimeCollected() { return d.collected; },
+      getExtra1() { return d.extra1; },
+      getExtra2() { return d.extra2; }
+    });
+  }
+});
+
+
 // Binding is used to connect a form, a label, builder, and consumer with a simple name.
 const sampleBinding = new Binding({
   getName() { return 'sample'; },
   getForm() { return 'sample_form_id'; },
   getLabel() { return $msg['binding.label']; },
   getBuilder() { return sampleBuilder; },
-  getConsumer() { return sampleConsumer; }
+  getConsumer() { return sampleConsumer; },
+  getFormatter() { return sampleFormatter; }
 });
 
 // Launcher is used to connect a binding to a launch button in the hierarchy.
