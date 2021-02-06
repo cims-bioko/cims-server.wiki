@@ -99,10 +99,10 @@ const sampleFormatter = new FormFormatter ({
   format(doc) {
     return new FormDisplay({
       getFieldWorker() { return doc.fieldworker; },
-      getEntity() { return d.entity; },
-      getDateTimeCollected() { return d.collected; },
-      getExtra1() { return d.extra1; },
-      getExtra2() { return d.extra2; }
+      getEntity() { return doc.entity; },
+      getDateTimeCollected() { return doc.collected; },
+      getExtra1() { return doc.extra1; },
+      getExtra2() { return doc.extra2; }
     });
   }
 });
