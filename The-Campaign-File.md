@@ -107,6 +107,67 @@ const sampleFormatter = new FormFormatter ({
   }
 });
 
+const sampleItemFormatters = { 
+  "individual": new ItemFormatter({
+    format(i) {
+      const a = JSON.parse(i.attrs) || {};
+      return new ItemDetails({
+        getBanner() { return i.extId; },
+        getSections() { return [
+          new DetailsSection({
+            getBanner() { return $msg.personal_details; },
+            getDetails() { 
+              const d = {};
+              d[$msg.name] = Individual.getFullName(i);
+              d[$msg.other_names] = i.otherNames;
+              d[$msg.gender] = gender[i.gender];
+              d[$msg.language_preference] = language[a.language];
+              d[$msg.nationality] = nationality[a.nationality];
+              d[$msg.date_of_birth] = i.dob;
+              d[$msg.uuid] = i.uuid;
+              d[$msg.status] = status[a.status];
+              d[$msg.relationship_to_head] = relationship[a.home_role];
+              return d;
+            }
+          }),
+          new DetailsSection({
+            getBanner() { return $msg.contact_details; },
+            getDetails() {
+              const d = {};
+              d[$msg.personal_phone_number] = a.phone1;
+              d[$msg.other_phone_number] = a.phone2;
+              d[$msg.point_of_contact] = a.contact_name;
+              d[$msg.point_of_contact_phone_number] = a.contact_phone;
+              return d;
+            }
+          })
+        ]
+      });
+    }
+  });
+}
+
+const sampleFormatter = new HierFormatter({ 
+  formatItem(item) {
+    const wrapped = item.wrapped;
+    return new HierItemDisplay({
+      getHeading() { return wrapped.name; },
+      getSubheading() { return wrapped.extId; },
+      getDetails() {
+        const d = {};
+        const attrs = JSON.parse(item.attrs) || {};
+        d[$msg.other_names] = item.otherNames;
+        d[$msg.language_preference] = language[attrs.language];
+        return d;
+      }
+    });
+  } 
+});
+
+// Pointless since it's also the default, but you can have different formatters here.
+const sampleHierFormatters = {
+  "sector": sampleFormatter;
+};
 
 // Binding is used to connect a form, a label, builder, and consumer with a simple name.
 const sampleBinding = new Binding({
@@ -173,6 +234,16 @@ const navmod = new NavigatorModule({
    * the named hierarchy level.
    */
   getLaunchers(level) { return launchers[level] || []; },
+
+  /**
+   * This function returns an item formatter for items at the given hierarchy level.
+   */ 
+  getItemFormatter(level) { return sampleItemFormatters[level] || null; },
+
+  /**
+   * This function returns an hierarchy item formatter for items at the given hierarchy level.
+   */
+  getHierFormatter(level) { return sampleHierFormatters[level] || sampleHierFormatter; }
 
 });
 
