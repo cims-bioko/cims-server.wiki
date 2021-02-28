@@ -268,3 +268,7 @@ To protect certain functions in the application, a campaign author can specify a
  */
 exports.adminSecret = "1234"; 
 ```
+
+### A Working Example
+
+In case you are looking to start a simple campaign from scratch, you can download a sample campaign file here.
