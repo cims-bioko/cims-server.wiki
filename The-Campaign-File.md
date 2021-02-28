@@ -271,4 +271,4 @@ exports.adminSecret = "1234";
 
 ### A Working Example
 
-In case you are looking to start a simple campaign from scratch, you can download a sample campaign file here.
+In case you are looking to start a simple campaign from scratch, you can download [a sample campaign file](files/campaign.zip "Sample campaign file") here.
